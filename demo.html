@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wisherly Demo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Inter',sans-serif;
+background:linear-gradient(160deg,#020617,#0F172A);
+color:white;
+text-align:center;
+padding:100px 20px;
+}
+
+.hero-glow{
+position:fixed;
+width:900px;
+height:900px;
+background:radial-gradient(circle,#7C3AED,transparent 70%);
+top:-300px;
+left:50%;
+transform:translateX(-50%);
+opacity:.35;
+filter:blur(120px);
+z-index:-1;
+}
+
+h1{
+font-size:48px;
+margin-bottom:20px;
+}
+
+p{
+opacity:.85;
+margin-bottom:30px;
+max-width:520px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.demo-tip{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+padding:18px;
+border-radius:14px;
+max-width:420px;
+margin:30px auto;
+}
+
+.btn{
+padding:16px 36px;
+border-radius:999px;
+border:none;
+background:linear-gradient(135deg,#7C3AED,#EC4899);
+color:white;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 10px 40px rgba(124,58,237,.4);
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+box-shadow:0 20px 60px rgba(236,72,153,.5);
+}
+
+footer{
+margin-top:80px;
+opacity:.6;
+}
+
+<style id="wly-footer-style">
+#wly-footer{background:#050508;border-top:1px solid rgba(255,255,255,.07);padding:64px 0 0;font-family:'Inter',sans-serif;position:relative;z-index:2;}
+.wly-footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;padding:0 40px 56px;border-bottom:1px solid rgba(255,255,255,.06);}
+.wly-footer-logo{font-family:'Space Grotesk','Inter',sans-serif;font-size:22px;font-weight:800;display:block;margin-bottom:12px;background:linear-gradient(135deg,#a78bfa,#f472b6);-webkit-background-clip:text;color:transparent;}
+.wly-footer-brand p{font-size:13px;color:rgba(255,255,255,.38);line-height:1.7;max-width:240px;margin:0 0 20px;}
+.wly-footer-socials{display:flex;gap:8px;}
+.wly-social-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;transition:all .2s;}
+.wly-social-btn:hover{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.1);}
+.wly-footer-col-title{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:16px;}
+.wly-footer-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
+.wly-footer-col ul a{font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s;}
+.wly-footer-col ul a:hover{color:rgba(255,255,255,.9);}
+.wly-footer-bottom{max-width:1100px;margin:0 auto;padding:24px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.wly-footer-copy{font-size:12px;color:rgba(255,255,255,.25);}
+.wly-footer-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid rgba(16,185,129,.2);background:rgba(16,185,129,.06);font-size:11px;font-weight:600;color:#34d399;}
+.wly-badge-dot{width:5px;height:5px;border-radius:50%;background:#10B981;animation:wly-pulse 2s ease infinite;flex-shrink:0;}
+@keyframes wly-pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.wly-footer-legal{display:flex;gap:20px;}
+.wly-footer-legal a{font-size:12px;color:rgba(255,255,255,.25);text-decoration:none;transition:color .2s;}
+.wly-footer-legal a:hover{color:rgba(255,255,255,.55);}
+@media(max-width:900px){.wly-footer-inner{grid-template-columns:1fr 1fr;gap:36px;}.wly-footer-brand{grid-column:span 2;}}
+@media(max-width:600px){.wly-footer-inner{grid-template-columns:1fr;padding:0 20px 40px;}.wly-footer-brand{grid-column:span 1;}.wly-footer-bottom{flex-direction:column;align-items:flex-start;padding:20px;}.wly-footer-legal{gap:14px;}}
+</style>
+</style>
+
+</head>
+
+<body>
+
+<div class="hero-glow"></div>
+
+<h1>See a Real Surprise Page 🎉</h1>
+
+<p>
+Experience the magical Wisherly surprise reveal before creating your own.
+</p>
+
+<div class="demo-tip">
+💡 When the surprise opens, type <strong>Sarah</strong> to unlock the demo.
+</div>
+
+<a href="view.html?title=Happy%20Birthday&name=Sarah&msg=You%20are%20amazing!&unlock=name">
+<button class="btn">Open Demo Surprise</button>
+</a>
+
+<footer id="wly-footer">
+  <div class="wly-footer-inner">
+    <div class="wly-footer-brand">
+      <span class="wly-footer-logo">Wisherly</span>
+      <p>Create beautiful digital surprise pages with photos, memories, and heartfelt messages.</p>
+      <div class="wly-footer-socials">
+        <a class="wly-social-btn" href="#" title="Instagram">📸</a>
+        <a class="wly-social-btn" href="#" title="Twitter">🐦</a>
+        <a class="wly-social-btn" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="wly-footer-col">
+      <div class="wly-footer-col-title">Product</div>
+      <ul><li><a href="create.html">Create a Page</a></li><li><a href="demo.html">See a Demo</a></li><li><a href="index.html#features">Features</a></li><li><a href="index.html#pricing">Pricing</a></li></ul>
+    </div>
+    <div class="wly-footer-col">
+      <div class="wly-footer-col-title">Occasions</div>
+      <ul><li><a href="#">Birthday Surprises</a></li><li><a href="#">Anniversary Pages</a></li><li><a href="#">Friendship Pages</a></li><li><a href="#">Farewell Pages</a></li></ul>
+    </div>
+    <div class="wly-footer-col">
+      <div class="wly-footer-col-title">Company</div>
+      <ul><li><a href="#">About Wisherly</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Contact Us</a></li></ul>
+    </div>
+  </div>
+  <div class="wly-footer-bottom">
+    <span class="wly-footer-copy">© 2026 Wisherly — Crafted with ❤️ to create unforgettable digital surprises</span>
+    <span class="wly-footer-badge"><span class="wly-badge-dot"></span>All systems operational</span>
+    <div class="wly-footer-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+  </div>
+</footer>
+
+</body>
+
+</html>

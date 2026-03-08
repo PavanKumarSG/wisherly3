@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Add Wishes</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0F172A;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.card{
+background:#1E293B;
+padding:30px;
+border-radius:12px;
+width:340px;
+text-align:center;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+}
+
+button{
+margin-top:15px;
+padding:12px;
+border:none;
+background:#7C3AED;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+</style>
+
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script>
+    (function(){
+      const _cfg = {
+        apiKey: "AIzaSyDdcxg-L8xuypJC1Rs_O2BPgly_JNH2woU",
+        authDomain: "wisherly-d07d7.firebaseapp.com",
+        projectId: "wisherly-d07d7",
+        storageBucket: "wisherly-d07d7.firebasestorage.app",
+        messagingSenderId: "919116839261",
+        appId: "1:919116839261:web:147d6b5924f3cbe35050b4"
+      };
+      if (!firebase.apps.length) { firebase.initializeApp(_cfg); }
+      window._db = firebase.firestore();
+    })();
+  </script>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Add Wishes 💌</h2>
+
+<p id="recipient"></p>
+
+<input id="sender" placeholder="Your name">
+
+<textarea id="message" placeholder="Your message"></textarea>
+
+<button onclick="submitWish()">Submit Wish</button>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search)
+const pageId = params.get("id")    // the Firestore page document ID
+const name   = params.get("name")  // recipient's name (for display)
+
+document.getElementById("recipient").innerText = "For " + (name || "them") + " 💌"
+
+function submitWish(){
+  return; // stub — real logic is in the module below
+}
+
+</script>
+
+<script>
+// Firebase initialized in <head> via compat SDK
+
+const btn = document.querySelector('button');
+
+async function submitWish(){
+  const sender  = document.getElementById("sender").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if(!sender || !message){
+    alert("Please fill both fields 💌");
+    return;
+  }
+  if(!pageId){
+    alert("Missing page ID — make sure you opened the correct share link.");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Sending… 🌸";
+
+  try {
+    await window._db.collection('pages').doc(pageId).update({
+      wishes: firebase.firestore.FieldValue.arrayUnion({ sender, message })
+    });
+
+    btn.textContent = "Wish sent! 💖";
+
+    setTimeout(()=>{
+      document.querySelector('.card').innerHTML = `
+        <div style="font-size:48px;margin-bottom:16px">💌</div>
+        <h2 style="margin-bottom:8px">Your wish was added!</h2>
+        <p style="opacity:.6;font-size:14px">It'll appear on the surprise page when ${name||'they'} opens it.</p>
+      `;
+    }, 800);
+
+  } catch(err){
+    console.error(err);
+    btn.disabled = false;
+    btn.textContent = "Submit Wish";
+    alert("Something went wrong. Please try again.");
+  }
+}
+
+// Override the onclick
+document.querySelector('button').onclick = submitWish;
+</script>
+
+</body>
+
+</html>
